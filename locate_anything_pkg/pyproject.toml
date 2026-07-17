@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "locate-anything"
+version = "0.1.0"
+description = "Simple, one-call Python interface for the nvidia/LocateAnything-3B UI element detection model."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Your Name" }]
+dependencies = [
+    "torch",
+    "torchvision",
+    "torchaudio",
+    "transformers==4.57.1",
+    "opencv-python-headless==4.11.0.86",
+    "numpy==2.0.2",
+    "Pillow==11.1.0",
+    "peft",
+    "decord==0.6.0",
+    "lmdb==1.7.5",
+    "huggingface_hub",
+    "matplotlib",
+]
+
+[project.scripts]
+locate-anything = "locate_anything.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["locate_anything*"]
